@@ -1,0 +1,401 @@
+/* ==========================================================================
+   关于我们页专用：子栏目导航 / 组织架构 / 发展历程 / 资质证书
+   ========================================================================== */
+
+/* ---------- 子栏目导航 ---------- */
+.subnav {
+  position: sticky;
+  top: 78px;
+  z-index: 90;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.subnav .container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.subnav .container::-webkit-scrollbar {
+  display: none;
+}
+
+.subnav-item {
+  position: relative;
+  padding: 20px 22px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-2);
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+
+.subnav-item::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px 2px 0 0;
+  transform: scaleX(0);
+  transition: transform 0.32s var(--ease);
+}
+
+.subnav-item:hover {
+  color: var(--ink-800);
+}
+
+.subnav-item.is-active {
+  color: var(--ink-800);
+  font-weight: 600;
+}
+
+.subnav-item.is-active::after {
+  transform: scaleX(1);
+}
+
+.about-panel[hidden] {
+  display: none;
+}
+
+/* ---------- 公司简介双栏 ---------- */
+.profile-split {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+/* ---------- 组织架构（SVG） ---------- */
+.org-wrap {
+  padding: 40px 32px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+}
+
+.org-wrap svg {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+}
+
+.org-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 26px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.org-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 7px;
+  vertical-align: -1px;
+}
+
+/* ---------- 发展历程时间轴 ---------- */
+.timeline {
+  position: relative;
+  padding-left: 190px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 148px;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent) 0%, var(--line) 92%);
+}
+
+.tl-item {
+  position: relative;
+  padding: 0 0 44px 0;
+}
+
+.tl-item:last-child {
+  padding-bottom: 0;
+}
+
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: -48px;
+  top: 8px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 4px rgba(37, 149, 163, 0.1);
+}
+
+.tl-item:first-child::before {
+  background: var(--accent);
+}
+
+.tl-year {
+  position: absolute;
+  left: -190px;
+  top: -2px;
+  width: 120px;
+  text-align: right;
+  font-family: var(--font-num);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-800);
+  line-height: 1.2;
+}
+
+.tl-body h3 {
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.tl-body p {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* ---------- 产业结构 ---------- */
+.industry {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.industry-item {
+  padding: 28px 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: all 0.35s var(--ease);
+}
+
+.industry-item:hover {
+  border-color: transparent;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.industry-item .ii-en {
+  font-family: var(--font-num);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.industry-item h4 {
+  margin-top: 12px;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.industry-item p {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* ---------- 资质证书 ---------- */
+.cert-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.cert-item {
+  display: block;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--mist);
+  cursor: zoom-in;
+  transition: all 0.38s var(--ease);
+  padding: 0;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+}
+
+.cert-item:hover {
+  border-color: transparent;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.cert-item img {
+  width: 100%;
+  aspect-ratio: 3 / 4.1;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.6s var(--ease);
+}
+
+.cert-item:hover img {
+  transform: scale(1.03);
+}
+
+.cert-item .cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 30px 18px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(to top, rgba(6, 31, 38, 0.88), transparent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cert-item .cap svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* 灯箱 */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5vh 5vw;
+  background: rgba(4, 16, 20, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s, visibility 0.28s;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 88vh;
+  width: auto;
+  border-radius: 6px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #fff;
+}
+
+.lightbox-close svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1024px) {
+  .profile-split {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .subnav {
+    top: 68px;
+  }
+  .industry {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cert-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .subnav {
+    top: 60px;
+  }
+  .subnav-item {
+    padding: 16px 15px;
+    font-size: 14px;
+  }
+  .subnav-item::after {
+    left: 15px;
+    right: 15px;
+  }
+  .org-wrap {
+    padding: 20px 16px;
+  }
+  .timeline {
+    padding-left: 74px;
+  }
+  .timeline::before {
+    left: 60px;
+  }
+  .tl-item::before {
+    left: -20px;
+  }
+  .tl-year {
+    position: static;
+    width: auto;
+    text-align: left;
+    font-size: 21px;
+    margin-bottom: 6px;
+  }
+  .tl-item {
+    padding-bottom: 30px;
+  }
+  .industry {
+    grid-template-columns: 1fr;
+  }
+  .cert-gallery {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .cert-item img {
+    aspect-ratio: 3 / 3.4;
+  }
+}
