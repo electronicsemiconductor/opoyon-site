@@ -2871,3 +2871,28 @@ button {
 .pc-ask {
   margin-top: auto;
 }
+
+/* ---------- 产品中心配色：产品线红 / 子类青 ---------- */
+.cat-block-head h2 {
+  color: #B3261E;
+}
+
+.pc-model {
+  color: var(--accent);
+  margin-bottom: 0;
+}
+
+.pc {
+  cursor: default;
+  padding: 22px;
+}
+
+.pc::before {
+  display: none;
+}
+
+.pc:hover {
+  border-color: var(--accent);
+  box-shadow: none;
+  transform: none;
+}
