@@ -2833,3 +2833,41 @@ button {
   .cat-block + .cat-block { margin-top: 44px; }
   .contact-rows li { grid-template-columns: 66px 1fr; }
 }
+
+/* ---------- 产品线快速导航 ---------- */
+.cat-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 44px;
+}
+
+.cat-nav a {
+  padding: 7px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-2);
+  transition: all 0.25s var(--ease);
+}
+
+.cat-nav a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #EAF5F7;
+}
+
+.cat-block {
+  scroll-margin-top: 100px;
+}
+
+/* 无规格行的产品卡片：询价靠底 */
+.pc-model {
+  margin-bottom: 16px;
+}
+
+.pc-ask {
+  margin-top: auto;
+}
