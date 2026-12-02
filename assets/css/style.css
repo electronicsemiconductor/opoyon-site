@@ -644,7 +644,7 @@ button {
 .hero .container {
   position: relative;
   padding-top: 118px;
-  padding-bottom: 0;
+  padding-bottom: 104px;
 }
 
 .hero-inner {
@@ -1710,7 +1710,7 @@ button {
   .cert-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
   .cta-inner { grid-template-columns: 1fr; gap: 32px; padding: 68px 0; }
-  .hero .container { padding-top: 84px; }
+  .hero .container { padding-top: 84px; padding-bottom: 76px; }
   .hero-stats { margin-top: 56px; }
   .process { grid-template-columns: repeat(2, 1fr); gap: 40px 0; }
   .process-step::before { display: none; }
@@ -1728,7 +1728,7 @@ button {
   .topbar-left::after { content: "全新原装 · 渠道可追溯"; }
   .topbar { padding: 9px 0; font-size: 12px; }
   .topbar .container { justify-content: space-between; }
-  .hero .container { padding-top: 64px; }
+  .hero .container { padding-top: 64px; padding-bottom: 60px; }
   .hero h1 { font-size: clamp(29px, 8vw, 38px); letter-spacing: -0.025em; }
   .hero h1 em { white-space: normal; }
   .hero-lead { font-size: 15px; }
